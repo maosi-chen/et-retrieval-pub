@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and the software archive."
+title: "et_retrieval: data-driven daily evapotranspiration retrieval from Landsat, gridded weather, and satellite embeddings"
+authors:
+  - family-names: Chen
+    given-names: Maosi
+    affiliation: "USDA UV-B Monitoring and Research Program, Natural Resource Ecology Laboratory, Colorado State University"
+    email: maosi.chen@colostate.edu
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/maosi-chen/et-retrieval-pub"
+doi: "10.5281/zenodo.25467012"
+date-released: "2026-12-20"
+keywords:
+  - evapotranspiration
+  - Landsat
+  - transformer
+  - gradient boosting
+  - flux towers
+  - ablation
+preferred-citation:
+  type: article
+  title: "What Data-Driven Models Need to Estimate Daily Evapotranspiration at Unseen Sites: Same-Day Landsat Imagery Versus Ecological Memory"
+  authors:
+    - family-names: Chen
+      given-names: Maosi
+    - family-names: Arteaga
+      given-names: Johny
+    - family-names: Gao
+      given-names: Wei
+  journal: "Water Resources Research"
+  year: 2026
+  notes: "Submitted"

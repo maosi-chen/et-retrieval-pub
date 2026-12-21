@@ -1,0 +1,137 @@
+{
+    "glb": {
+        "reg": {
+            "type": "l2",
+            "weights": {
+                "l2": 0.0012
+            }
+        },
+        "constraint": {
+            "type": "MaxNorm",
+            "args": {
+                "max_value": 2.8528,
+                "axis": 0
+            }
+        },
+        "d_model": 96
+    },
+    "spectral_normalization": {
+        "power_iterations": 1
+    },
+    "embed_land_use_type": {
+        "vocab_limit": 6,
+        "embed_dim": 5,
+        "init": "glorot_normal"
+    },
+    "embed_landsat_type": {
+        "vocab_limit": 3,
+        "embed_dim": 1,
+        "init": "glorot_normal"
+    },
+    "input_feature_regularization": {
+        "soil_dropout": 0.05,
+        "surface_dropout": 0.05,
+        "alphaearth_dropout": 0.2,
+        "catemb_dropout": 0.0,
+        "alphaearth_noise_stddev": 0.08,
+        "soil_noise_stddev": 0.3,
+        "siteconst_dropout": 0.25,
+        "gate": {
+            "type": "bottleneck",
+            "reduction_ratio": 2
+        },
+        "sta_branch_dropout": 0.2,
+        "dyn_branch_dropout": 0.2,
+        "skip_connection_dropout": 0.2
+    },
+    "residual_block": {
+        "num_blocks": 1,
+        "c_out": 1,
+        "gn_groups": 8,
+        "drop_rate": 0.2,
+        "use_bias": true,
+        "kernel_initializer": "HeNormal",
+        "activation": {
+            "name": "gelu"
+        }
+    },
+    "transformer": {
+        "num_layers": 2,
+        "num_shared_groups": 1,
+        "num_heads": 4,
+        "ff_dim": 256,
+        "use_glu": true,
+        "dropout": 0.25
+    },
+    "static_encoder": {
+        "num_layers": 1,
+        "dropout": 0.2,
+        "use_sn": false
+    },
+    "decoder": {
+        "num_layers": 2
+    },
+    "static_lifeline": {
+        "dim": 0,
+        "dropout": 0.5
+    },
+    "prediction_head": {
+        "use_sn": false
+    },
+    "loss": {
+        "type": "adaptive",
+        "adaptive": {
+            "alpha_lo": 0.5,
+            "alpha_hi": 1.999,
+            "alpha_init": 1.35,
+            "scale_lo": 0.85,
+            "scale_init": 1.0
+        },
+        "lambda_tdl": 20.0
+    },
+    "optimizer": {
+        "clipnorm": 1.0
+    },
+    "data_augmentation": {
+        "mixup": {
+            "enabled": true,
+            "alpha": 0.2,
+            "mixup_prob": 0.75
+        },
+        "feature_jittering": {
+            "enabled": true,
+            "noise_stddev": 0.01
+        }
+    },
+    "dann": {
+        "num_domains": 18,
+        "lambda": 0.0,
+        "drop_rate": 0.5,
+        "noise_stddev": 0.1,
+        "label_smoothing": 0.1,
+        "d_models": [
+            64,
+            32
+        ],
+        "activation": {
+            "name": "gelu"
+        },
+        "use_sn": false
+    },
+    "callbacks": {
+        "use_tensorboard": false
+    },
+    "strategy": {
+        "name": "MirroredStrategy",
+        "OneDeviceStrategy_params": {
+            "num_gpus": 1
+        },
+        "TPUStrategy_params": {
+            "tpu_name": "local",
+            "use_tpu_vm": true
+        },
+        "MirroredStrategy_params": {
+            "num_gpus": 4
+        }
+    }
+}

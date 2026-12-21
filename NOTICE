@@ -1,0 +1,9 @@
+ET retrieval code
+Copyright 2026 Maosi Chen
+
+This product includes software adapted from google-research/robust_loss
+(https://github.com/google-research/google-research/tree/master/robust_loss),
+Copyright 2019 The Google Research Authors, licensed under the Apache License,
+Version 2.0. The adapted files are src/rl_adaptive.py, src/rl_distribution.py,
+src/rl_cubic_spline.py, src/rl_general.py and src/rl_utils.py, and the
+partition-function spline data/partition_spline/partition_spline.npz.

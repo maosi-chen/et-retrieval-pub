@@ -1,0 +1,15 @@
+# Analysis, evaluation, and figure environment (no GPU): analysis/, publication/, and the paired bootstraps
+# (the paired bootstraps use src/eval_site_bootstrap.py, which needs neither TensorFlow nor TensorFlow Transform).
+joblib==1.4.2
+matplotlib==3.9.2
+numpy==1.24.4
+pandas==1.5.3
+pillow==10.4.0
+pyarrow==10.0.1
+requests==2.32.3
+scikit-learn==1.5.2
+scipy==1.12.0
+shap==0.46.0
+shapely==2.0.6
+tensorflow==2.15.1
+tensorflow-probability==0.23.0
